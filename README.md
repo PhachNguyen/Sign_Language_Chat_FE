@@ -2,6 +2,28 @@
 
 Bản xem trước giao diện Vue cho ứng dụng trò chuyện bằng ngôn ngữ ký hiệu. Thiết kế dựa trên `UI_FLOW.md`, `UI_COMPONENTS.md` và `DESIGN_SYSTEM.md` do người dùng cung cấp.
 
+## Ảnh giao diện
+
+### Hội thoại trên máy tính
+
+![Danh sách hội thoại, nội dung tin nhắn và khung xem trước phụ đề ký hiệu](docs/screenshots/hoi-thoai.png)
+
+### Thực hành ký hiệu
+
+![Màn hình thực hành với khung camera, kết quả nhận diện mẫu và vùng xem trước phụ đề](docs/screenshots/thuc-hanh-ky-hieu.png)
+
+### Kiểm tra thiết bị trước khi gọi
+
+![Màn hình kiểm tra camera và micro trước khi vào phòng gọi](docs/screenshots/kiem-tra-thiet-bi.png)
+
+### Phòng gọi video
+
+![Phòng gọi mẫu với khung video, ô soạn phụ đề và phụ đề hiển thị dưới video](docs/screenshots/phong-goi.png)
+
+### Hội thoại trên điện thoại
+
+<img src="docs/screenshots/hoi-thoai-di-dong.png" width="320" alt="Danh sách hội thoại và thanh điều hướng Signa trên điện thoại">
+
 ## Chạy cục bộ
 
 ```sh
