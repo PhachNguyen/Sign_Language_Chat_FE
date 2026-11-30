@@ -1,38 +1,23 @@
-# Sign_Language_Chat
+# Signa — Sign Language Chat UI
 
-This template should help get you started developing with Vue 3 in Vite.
+Bản xem trước giao diện Vue cho ứng dụng trò chuyện bằng ngôn ngữ ký hiệu. Thiết kế dựa trên `UI_FLOW.md`, `UI_COMPONENTS.md` và `DESIGN_SYSTEM.md` do người dùng cung cấp.
 
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Chạy cục bộ
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+Trên PowerShell có chính sách chặn `npm.ps1`, dùng `npm.cmd run dev`.
 
-```sh
-npm run build
-```
+## Phạm vi hiện tại
+
+- Giao diện co giãn theo màn hình cho hội thoại cá nhân và nhóm, danh bạ, cuộc gọi, cài đặt và xác thực. Có tìm kiếm tiếng Việt không dấu, lọc hội thoại chưa đọc và chọn chế độ sáng, tối hoặc theo thiết bị.
+- Có thể soạn và gửi tin nhắn mẫu trong phiên đang mở. Tin nhắn và bản nháp chỉ có trong bộ nhớ của trang.
+- Màn hình trước cuộc gọi cho phép thử camera và micro trên localhost hoặc HTTPS. Thiết bị chỉ mở khi người dùng cấp quyền và được tắt khi rời màn hình.
+- Trang thực hành hỗ trợ chọn kết quả nhận diện mẫu, sửa nội dung rồi xem phụ đề. Phòng gọi mẫu có phụ đề thủ công ở vùng riêng bên dưới video.
+- Trang hướng dẫn giải thích cách đặt khung hình, kiểm tra thiết bị và duyệt phụ đề.
+- Kết nối cuộc gọi, đồng bộ tin nhắn, nhận diện trực tiếp và xác thực còn cần backend và mô hình AI.
+
+Chạy `npm run build` để kiểm tra bản production.
