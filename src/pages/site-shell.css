@@ -1,0 +1,133 @@
+.site-shell {
+  min-height: 100dvh;
+}
+
+.site-width {
+  width: min(calc(100% - 64px), 1248px);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-header-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.site-brand {
+  text-decoration: none;
+}
+
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px clamp(16px, 3vw, 40px);
+}
+
+.site-links a,
+.site-footer a {
+  padding-block: 8px;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-links a:hover,
+.site-footer a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-shell .primary-button,
+.site-shell .outline-button {
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.site-launch {
+  white-space: nowrap;
+}
+
+.site-shell .about-page {
+  width: 100%;
+  padding-inline: 0;
+}
+
+.site-shell .about-section {
+  scroll-margin-top: 20px;
+}
+
+.site-shell .about-section p,
+.site-shell .about-readiness-card li {
+  font-size: 1rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-footer-inner,
+.site-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-footer-inner {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 20px;
+  color: var(--muted);
+}
+
+.site-footer-brand .brand-mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.site-skip {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  transform: translateY(-150%);
+}
+
+.site-skip:focus {
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .site-width {
+    width: calc(100% - 32px);
+  }
+
+  .site-header-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding-block: 12px 4px;
+  }
+
+  .site-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+}

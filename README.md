@@ -33,6 +33,8 @@ npm run dev
 
 Trên PowerShell có chính sách chặn `npm.ps1`, dùng `npm.cmd run dev`.
 
+Signa mở trang giới thiệu trước. Chọn **Dùng ứng dụng** để vào màn hình **Cuộc gọi** tại `#/ung-dung/cuoc-goi`. Từ đây, bạn có thể chọn một người để kiểm tra thiết bị và mở phòng gọi mẫu.
+
 ## Phạm vi hiện tại
 
 - Giao diện co giãn theo màn hình cho hội thoại cá nhân và nhóm, danh bạ, cuộc gọi, cài đặt và xác thực. Có tìm kiếm tiếng Việt không dấu, lọc hội thoại chưa đọc và chọn chế độ sáng, tối hoặc theo thiết bị.
@@ -40,6 +42,7 @@ Trên PowerShell có chính sách chặn `npm.ps1`, dùng `npm.cmd run dev`.
 - Màn hình trước cuộc gọi cho phép thử camera và micro trên localhost hoặc HTTPS. Thiết bị chỉ mở khi người dùng cấp quyền và được tắt khi rời màn hình.
 - Trang thực hành hỗ trợ chọn kết quả nhận diện mẫu, sửa nội dung rồi xem phụ đề. Phòng gọi mẫu có phụ đề thủ công ở vùng riêng bên dưới video.
 - Trang hướng dẫn giải thích cách đặt khung hình, kiểm tra thiết bị và duyệt phụ đề.
+- Trang giới thiệu cho doanh nghiệp có mô phỏng phụ đề, các tình huống sử dụng và phần chuẩn bị triển khai. Trang cách hoạt động mô tả từng bước từ khung hình camera đến khâu duyệt phụ đề.
 - Kết nối cuộc gọi, đồng bộ tin nhắn, nhận diện trực tiếp và xác thực còn cần backend và mô hình AI.
 
 Chạy `npm run build` để kiểm tra bản production.

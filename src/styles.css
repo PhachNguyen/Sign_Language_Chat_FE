@@ -970,6 +970,9 @@ textarea::placeholder {
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
+.calls-title:focus {
+  outline: none;
+}
 .page-heading p {
   color: var(--muted);
   margin-top: 8px;
@@ -1674,6 +1677,48 @@ textarea::placeholder {
   }
   .content-card {
     padding: 12px;
+  }
+}
+
+.workspace-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workspace-meta .mobile-about {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .workspace-meta .mobile-about {
+    display: inline-flex;
+    min-height: 40px;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+
+  .mobile-about[aria-current='page'] {
+    background: var(--accent-soft);
+  }
+}
+
+@media (max-width: 380px) {
+  .workspace-bar:has(.workspace-meta) {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  .workspace-brand {
+    gap: 8px;
+  }
+
+  .workspace-meta {
+    gap: 4px;
+  }
+
+  .workspace-meta .mobile-about {
+    padding-inline: 4px;
   }
 }
 

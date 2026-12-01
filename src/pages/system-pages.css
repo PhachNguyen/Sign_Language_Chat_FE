@@ -1,0 +1,257 @@
+.system-page {
+  padding-top: clamp(20px, 4vw, 48px);
+  padding-bottom: 40px;
+}
+
+.system-workflow-head h1 {
+  margin-top: 16px;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.system-workflow-head h1:focus {
+  outline: none;
+}
+
+.system-workflow-head p {
+  max-width: 49ch;
+  margin-top: 20px;
+  color: var(--secondary);
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.7;
+}
+
+.system-demo {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.system-demo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.system-demo-head svg,
+.system-demo-caption svg {
+  color: var(--accent-ink);
+  width: 18px;
+  height: 18px;
+}
+
+.system-demo-photo img {
+  aspect-ratio: 4 / 3;
+  object-position: 50% 29%;
+}
+
+.system-demo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.system-demo-caption {
+  display: flex;
+  flex: 1 1 164px;
+  align-items: center;
+  gap: 8px;
+}
+
+.system-demo-caption span,
+.system-demo-caption strong {
+  display: block;
+}
+
+.system-demo-caption span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.system-demo-caption strong {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.system-back {
+  padding-inline: 0;
+  text-align: left;
+}
+
+.system-workflow-head {
+  margin: 8px 0 28px;
+}
+
+.system-workflow-head h1 {
+  max-width: 22ch;
+  font-size: clamp(32px, 4.8vw, 60px);
+}
+
+.system-workflow {
+  display: grid;
+  grid-template-columns: minmax(244px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.system-steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.system-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  font-weight: 500;
+}
+
+.system-step:hover,
+.system-step[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.system-step[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.system-step-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--subtle);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.system-step[aria-pressed='true'] .system-step-number {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.system-step > svg {
+  margin-inline-start: auto;
+}
+
+.system-step-detail {
+  min-height: 236px;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.system-step-detail h2 {
+  margin-top: 12px;
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+
+.system-step-detail p {
+  max-width: 65ch;
+  margin-top: 8px;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+
+.system-step-example,
+.system-availability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.system-step-example {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.system-availability {
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: var(--subtle);
+  color: var(--secondary);
+}
+
+.system-availability p {
+  flex: 1 1 260px;
+}
+
+@media (max-width: 700px) {
+  .system-workflow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .system-story,
+  .system-demo,
+  .system-step-content {
+    animation: system-reveal 360ms ease-out both;
+  }
+
+  .system-demo {
+    animation-delay: 80ms;
+  }
+
+  .system-scan {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 100%;
+    background: #ecf7c4;
+    clip-path: inset(0 0 calc(100% - 2px));
+    animation: system-scan 1050ms ease-in-out both;
+  }
+
+  @keyframes system-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes system-scan {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-﻿export const chats = [
+export const chats = [
   {
     id: 1,
     name: 'Minh Anh',
@@ -69,3 +69,5 @@
     messages: [{ text: 'Bạn có rảnh để gọi video không?', time: '11:16' }],
   },
 ]
+
+export const people = chats.filter((chat) => !chat.group)
