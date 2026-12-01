@@ -210,13 +210,13 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .system-story,
-  .system-demo,
-  .system-step-content {
+  .system-step-content,
+  .viewport-revealed,
+  .system-demo-caption[data-phase='complete'] strong {
     animation: system-reveal 360ms ease-out both;
   }
-
-  .system-demo {
-    animation-delay: 80ms;
+  .viewport-revealed {
+    animation-duration: 440ms;
   }
 
   .system-scan {

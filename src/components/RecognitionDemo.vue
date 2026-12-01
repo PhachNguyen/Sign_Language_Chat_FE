@@ -1,7 +1,9 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue'
 import Icon from './Icon.vue'
+import { useViewportEntry } from '../composables/useViewportEntry'
 
+const frame = ref(null)
 const phase = ref('idle')
 let demoTimer
 
@@ -17,13 +19,15 @@ function playDemo() {
   phase.value = 'playing'
   demoTimer = setTimeout(finishDemo, 1100)
 }
+
+useViewportEntry(frame, playDemo, { threshold: 0.35 })
 onBeforeUnmount(() => clearTimeout(demoTimer))
 </script>
 
 <template>
   <figure class="system-demo">
     <div class="system-demo-head"><Icon name="video" /><span>Mô phỏng nhận diện ký hiệu</span></div>
-    <div class="demo-photo system-demo-photo">
+    <div ref="frame" class="demo-photo system-demo-photo">
       <img
         src="/signa-camera.webp"
         alt="Người dùng đưa một tay lên ngang vai trong khung hình cuộc gọi"
@@ -37,27 +41,19 @@ onBeforeUnmount(() => clearTimeout(demoTimer))
       </div>
     </div>
     <figcaption>
-      <div class="system-demo-caption" role="status">
+      <div class="system-demo-caption" :data-phase="phase" role="status">
         <Icon name="captions" />
         <div>
           <span>Phụ đề mô phỏng</span
           ><strong>{{
             phase === 'idle'
-              ? 'Sẵn sàng xem mô phỏng'
+              ? 'Mô phỏng sẽ tự chạy'
               : phase === 'playing'
                 ? 'Đang phân tích khung hình…'
                 : 'Xin chào, mình là Minh Anh.'
           }}</strong>
         </div>
       </div>
-      <button
-        type="button"
-        class="outline-button"
-        :disabled="phase === 'playing'"
-        @click="playDemo"
-      >
-        {{ phase === 'complete' ? 'Xem lại' : 'Chạy mô phỏng' }}
-      </button>
     </figcaption>
   </figure>
 </template>
