@@ -9,16 +9,16 @@ const sections = [
     items: [
       'Người dùng chủ động bật camera hoặc micro và cấp quyền qua trình duyệt.',
       'Camera và micro được tắt khi rời màn hình. Video xem trước hiển thị trên thiết bị.',
-      'Người dùng có thể xem lại và chỉnh sửa phụ đề trước khi hiển thị trong bản mẫu.',
+      'Người dùng có thể xem lại và chỉnh sửa phụ đề trước khi chia sẻ.',
     ],
   },
   {
     icon: 'settings',
-    title: 'Phần cần tích hợp khi triển khai',
+    title: 'Dịch vụ cần cấu hình',
     items: [
-      'Backend để xác thực tài khoản và đồng bộ tin nhắn.',
-      'Dịch vụ gọi video để kết nối người tham gia.',
-      'Dịch vụ AI để nhận diện ký hiệu trực tiếp từ khung hình camera.',
+      'SignHub quản lý tài khoản, bạn bè và tin nhắn.',
+      'WebRTC truyền video và phụ đề trong phòng gọi thử nghiệm.',
+      'Sign Language AI nhận diện ký hiệu từ tọa độ do trình duyệt gửi.',
     ],
   },
 ]

@@ -74,8 +74,8 @@ onMounted(() => heading.value?.focus())
     <div class="system-availability">
       <Icon name="info" />
       <p>
-        Bản trải nghiệm hiện hỗ trợ kiểm tra thiết bị và duyệt phụ đề mẫu. Nhận diện trực tiếp và
-        gọi video giữa hai người cần kết nối các dịch vụ tương ứng.
+        Khi máy chủ AI hoạt động, Signa có thể nhận diện ký hiệu từ camera. Bạn duyệt và chỉnh sửa
+        kết quả trước khi thêm phụ đề.
       </p>
       <button type="button" class="outline-button" @click="emit('navigate', 'practice')">
         Mở trang thực hành <Icon name="arrow" />

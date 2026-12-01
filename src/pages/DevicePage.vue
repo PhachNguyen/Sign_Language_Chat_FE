@@ -2,7 +2,7 @@
 import Icon from '../components/Icon.vue'
 import MediaPreview from '../components/MediaPreview.vue'
 
-defineProps({ selected: { type: Object, required: true } })
+defineProps({ selected: { type: Object, required: true }, live: Boolean })
 const emit = defineEmits(['navigate'])
 </script>
 
@@ -31,7 +31,7 @@ const emit = defineEmits(['navigate'])
         </ul>
         <p class="feedback"><Icon name="lock" /> Thiết bị sẽ tắt khi bạn chuyển màn hình.</p>
         <button type="button" class="primary-button" @click="emit('navigate', 'room')">
-          Mở phòng xem trước <Icon name="arrow" />
+          {{ live ? 'Vào phòng gọi' : 'Mở phòng xem trước' }} <Icon name="arrow" />
         </button>
       </div>
     </div>

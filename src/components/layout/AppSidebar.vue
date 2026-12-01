@@ -1,10 +1,12 @@
 <script setup>
 import Icon from '../Icon.vue'
 import { infoNav, nav } from '../../navigation'
+import { initials } from '../../services/signhub'
 
 defineProps({
   page: { type: String, required: true },
   unreadCount: { type: Number, required: true },
+  user: Object,
 })
 const emit = defineEmits(['navigate'])
 </script>
@@ -61,11 +63,16 @@ const emit = defineEmits(['navigate'])
       <button
         class="profile"
         type="button"
-        aria-label="Cài đặt tài khoản của Bảo Ngọc"
+        aria-label="Cài đặt tài khoản"
         @click="emit('navigate', 'settings')"
       >
-        <span class="avatar self">BN</span>
-        <span><strong>Bảo Ngọc</strong><small>Tài khoản của tôi</small></span>
+        <span class="avatar self">{{
+          user ? initials(user.fullName || user.username || '') : 'S'
+        }}</span>
+        <span
+          ><strong>{{ user ? user.fullName || user.username : 'Khách' }}</strong
+          ><small>Tài khoản của tôi</small></span
+        >
         <Icon name="chevron" :size="16" />
       </button>
     </div>

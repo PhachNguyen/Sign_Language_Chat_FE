@@ -1,14 +1,27 @@
 <script setup>
-import { onBeforeUnmount, ref, shallowReactive, watchPostEffect } from 'vue'
+import { computed, onBeforeUnmount, ref, shallowReactive, watch, watchPostEffect } from 'vue'
 import Icon from './Icon.vue'
 
-defineProps({ compact: Boolean })
+const props = defineProps({ compact: Boolean, callMode: Boolean, callStream: Object })
+const emit = defineEmits(['camera'])
 
 const video = ref(null)
 const streams = shallowReactive({ video: null, audio: null })
 const errors = shallowReactive({ video: '', audio: '' })
 const pending = shallowReactive({ video: false, audio: false })
+const callEnabled = shallowReactive({ video: false, audio: false })
+const cameraOn = computed(() => (props.callMode ? callEnabled.video : Boolean(streams.video)))
+const microOn = computed(() => (props.callMode ? callEnabled.audio : Boolean(streams.audio)))
 let disposed = false
+
+watch(
+  () => props.callStream,
+  (stream) => {
+    callEnabled.video = Boolean(stream?.getVideoTracks()[0]?.enabled)
+    callEnabled.audio = Boolean(stream?.getAudioTracks()[0]?.enabled)
+  },
+  { immediate: true },
+)
 
 function stop(kind) {
   streams[kind]?.getTracks().forEach((track) => track.stop())
@@ -16,6 +29,14 @@ function stop(kind) {
 }
 
 async function toggle(kind) {
+  if (props.callMode) {
+    const track = props.callStream?.getTracks().find((track) => track.kind === kind)
+    if (track) {
+      track.enabled = !track.enabled
+      callEnabled[kind] = track.enabled
+    }
+    return
+  }
   if (pending[kind]) return
   errors[kind] = ''
   if (streams[kind]) {
@@ -55,7 +76,9 @@ async function toggle(kind) {
 }
 
 watchPostEffect(() => {
-  if (video.value) video.value.srcObject = streams.video
+  if (video.value)
+    video.value.srcObject = props.callMode ? (props.callStream ?? null) : streams.video
+  emit('camera', cameraOn.value ? video.value : null)
 })
 
 onBeforeUnmount(() => {
@@ -69,7 +92,7 @@ onBeforeUnmount(() => {
   <section class="media-preview" aria-label="Kiểm tra thiết bị">
     <div class="camera-stage" :class="{ compact }">
       <video
-        v-show="streams.video"
+        v-show="cameraOn"
         ref="video"
         autoplay
         muted
@@ -78,39 +101,50 @@ onBeforeUnmount(() => {
       ></video>
       <div class="frame-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <span class="stage-label"
-        ><i :class="{ ready: streams.video }"></i
-        >{{ streams.video ? 'Camera đang bật' : 'Camera đang tắt' }}</span
+        ><i :class="{ ready: cameraOn }"></i
+        >{{ cameraOn ? 'Camera đang bật' : 'Camera đang tắt' }}</span
       >
-      <div v-if="!streams.video" class="stage-empty">
+      <div v-if="!cameraOn" class="stage-empty">
         <Icon name="video-off" :size="28" />
-        <span>Bật camera để kiểm tra khung hình</span>
+        <span>{{
+          callMode && !callStream
+            ? 'Camera sẽ mở khi bắt đầu cuộc gọi'
+            : 'Bật camera để kiểm tra khung hình'
+        }}</span>
       </div>
     </div>
     <div class="media-controls">
       <button
         class="outline-button"
         type="button"
-        :disabled="pending.video"
-        :aria-pressed="!!streams.video"
+        :disabled="pending.video || (callMode && !callStream?.getVideoTracks().length)"
+        :aria-pressed="cameraOn"
         @click="toggle('video')"
       >
-        <Icon :name="streams.video ? 'video' : 'video-off'" />
-        {{ pending.video ? 'Đang mở camera' : streams.video ? 'Tắt camera' : 'Bật camera' }}
+        <Icon :name="cameraOn ? 'video' : 'video-off'" />
+        {{ pending.video ? 'Đang mở camera' : cameraOn ? 'Tắt camera' : 'Bật camera' }}
       </button>
       <button
         class="outline-button"
         type="button"
-        :disabled="pending.audio"
-        :aria-pressed="!!streams.audio"
+        :disabled="pending.audio || (callMode && !callStream?.getAudioTracks().length)"
+        :aria-pressed="microOn"
         @click="toggle('audio')"
       >
-        <Icon :name="streams.audio ? 'mic' : 'mic-off'" />
-        {{ pending.audio ? 'Đang mở micro' : streams.audio ? 'Tắt micro' : 'Bật micro' }}
+        <Icon :name="microOn ? 'mic' : 'mic-off'" />
+        {{ pending.audio ? 'Đang mở micro' : microOn ? 'Tắt micro' : 'Bật micro' }}
       </button>
     </div>
     <p v-if="errors.video || errors.audio" class="feedback error" role="alert">
       {{ [errors.video, errors.audio].filter(Boolean).join(' ') }}
     </p>
-    <p class="media-note"><Icon name="lock" /> Camera và micro chỉ dùng trên thiết bị này</p>
+    <p class="media-note">
+      <Icon name="lock" />
+      {{
+        callMode
+          ? 'Camera và micro được chia sẻ trong cuộc gọi.'
+          : 'Bản xem trước video và âm thanh thiết bị chỉ ở trình duyệt.'
+      }}
+    </p>
   </section>
 </template>

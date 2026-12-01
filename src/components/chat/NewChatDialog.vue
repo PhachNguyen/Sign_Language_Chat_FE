@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import Icon from '../Icon.vue'
-import { people } from '../../conversations'
+defineProps({ people: { type: Array, required: true } })
 
 const dialog = ref(null)
 const emit = defineEmits(['open-chat'])

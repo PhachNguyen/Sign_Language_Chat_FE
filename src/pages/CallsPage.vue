@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import Icon from '../components/Icon.vue'
-import { people } from '../conversations'
+defineProps({ people: { type: Array, required: true } })
 
 const emit = defineEmits(['open-device'])
 const heading = ref(null)

@@ -3,23 +3,42 @@ import { ref } from 'vue'
 import Icon from '../components/Icon.vue'
 
 const authMode = defineModel({ type: String, required: true })
+const props = defineProps({ authenticate: Function })
 const emit = defineEmits(['navigate', 'notify'])
 const auth = ref({ name: '', email: '', password: '', confirm: '' })
 const authError = ref('')
+const pending = ref(false)
 
-function submitAuth() {
+async function submitAuth() {
+  if (pending.value) return
   const { name, email, password, confirm } = auth.value
   authError.value = ''
   if (authMode.value === 'register' && !name.trim()) authError.value = 'Vui lòng nhập họ và tên.'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+  else if (authMode.value === 'register' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     authError.value = 'Vui lòng nhập email hợp lệ.'
-  else if (password.length < 8) authError.value = 'Mật khẩu cần ít nhất 8 ký tự.'
+  else if (!email || !password) authError.value = 'Vui lòng nhập thông tin đăng nhập.'
+  else if (authMode.value === 'register' && password.length < 8)
+    authError.value = 'Mật khẩu cần ít nhất 8 ký tự.'
   else if (authMode.value === 'register' && password !== confirm)
     authError.value = 'Mật khẩu xác nhận chưa khớp.'
-  else emit('notify', 'Biểu mẫu hợp lệ. Đây là bản xem trước, thông tin chưa được gửi đi.')
+  if (authError.value) return
+  if (!props.authenticate) {
+    emit('notify', 'Cấu hình máy chủ SignHub để sử dụng tài khoản.')
+    return
+  }
+  pending.value = true
+  try {
+    await props.authenticate(authMode.value, { name, email, password })
+    emit('navigate', 'chat')
+  } catch (error) {
+    authError.value = error.message
+  } finally {
+    pending.value = false
+  }
 }
 
 function switchAuth() {
+  if (pending.value) return
   authMode.value = authMode.value === 'login' ? 'register' : 'login'
   authError.value = ''
   auth.value.password = ''
@@ -59,16 +78,17 @@ function switchAuth() {
       </button>
       <div class="auth-form">
         <h2>{{ authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản' }}</h2>
-        <p>Bản xem trước biểu mẫu Signa</p>
+        <p>{{ authenticate ? 'Sử dụng tài khoản SignHub' : 'Bản xem trước biểu mẫu Signa' }}</p>
         <form novalidate @submit.prevent="submitAuth">
           <label v-if="authMode === 'register'"
             >Họ và tên<input v-model="auth.name" type="text" autocomplete="name"
           /></label>
           <label
-            >Email<input
+            >{{ authMode === 'login' ? 'Email hoặc tên đăng nhập' : 'Email'
+            }}<input
               v-model.trim="auth.email"
-              type="email"
-              autocomplete="email"
+              :type="authMode === 'login' ? 'text' : 'email'"
+              :autocomplete="authMode === 'login' ? 'username' : 'email'"
               placeholder="ten@email.com"
           /></label>
           <label
@@ -85,7 +105,7 @@ function switchAuth() {
               autocomplete="new-password"
           /></label>
           <p v-if="authError" class="feedback error" role="alert">{{ authError }}</p>
-          <button type="submit" class="primary-button">
+          <button type="submit" class="primary-button" :disabled="pending">
             {{ authMode === 'login' ? 'Đăng nhập' : 'Đăng ký' }} <Icon name="arrow" />
           </button>
         </form>

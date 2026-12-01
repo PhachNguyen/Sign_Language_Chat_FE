@@ -3,9 +3,12 @@ import { ref } from 'vue'
 import Icon from '../components/Icon.vue'
 import CaptionEditor from '../components/CaptionEditor.vue'
 import MediaPreview from '../components/MediaPreview.vue'
+import LiveRecognition from '../components/LiveRecognition.vue'
 
 const emit = defineEmits(['navigate'])
 const caption = ref('')
+const camera = ref(null)
+const editor = ref(null)
 </script>
 
 <template>
@@ -28,10 +31,11 @@ const caption = ref('')
             <p>Giữ khuôn mặt, vai và hai tay trong khung.</p>
           </div>
         </div>
-        <MediaPreview />
+        <MediaPreview @camera="camera = $event" />
       </div>
       <div class="practice-side">
-        <CaptionEditor practice @add="caption = $event" />
+        <LiveRecognition :video="camera" @use="editor?.append($event)" />
+        <CaptionEditor ref="editor" practice @add="caption = $event" />
         <section class="content-card caption-output" aria-labelledby="practice-caption">
           <h2 id="practice-caption"><Icon name="captions" /> Phụ đề xem trước</h2>
           <p aria-live="polite" :class="{ 'has-caption': caption }">
@@ -40,8 +44,5 @@ const caption = ref('')
         </section>
       </div>
     </div>
-    <p class="feedback">
-      <Icon name="info" /> Phụ đề dùng dữ liệu mẫu. Nhận diện từ camera chưa được kết nối.
-    </p>
   </section>
 </template>

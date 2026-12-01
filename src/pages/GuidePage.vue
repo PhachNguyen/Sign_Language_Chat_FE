@@ -10,15 +10,15 @@ const topics = [
   },
   {
     title: 'Xem lại phụ đề trước khi chia sẻ',
-    text: 'Trong trang Thực hành ký hiệu, chọn một kết quả mẫu, sửa lại câu trong ô soạn thảo rồi thêm vào vùng phụ đề. Trong phòng gọi mẫu, bạn cũng có thể nhập phụ đề thủ công.',
+    text: 'Bật camera và nhận diện AI, chọn kết quả để đưa vào bản nháp rồi chỉnh lại câu trước khi thêm phụ đề. Bạn cũng có thể nhập thủ công hoặc dùng câu mẫu trong trang Thực hành ký hiệu.',
   },
   {
     title: 'Camera và micro được dùng thế nào?',
-    text: 'Signa chỉ mở từng thiết bị khi bạn nhấn bật và cấp quyền cho trình duyệt. Hình ảnh xem trước được hiển thị tại chỗ, micro không phát lại âm thanh. Khi rời màn hình, ứng dụng tắt các thiết bị đang mở.',
+    text: 'Signa mở thiết bị khi bạn chủ động bật, bắt đầu hoặc chấp nhận cuộc gọi và cấp quyền. Bản xem trước hiển thị tại chỗ. Khi bật AI, máy chủ nhận tọa độ cơ thể và tay. Rời phòng gọi hoặc màn hình thực hành sẽ dừng thiết bị.',
   },
   {
-    title: 'Bản trải nghiệm hỗ trợ những gì?',
-    text: 'Bạn có thể gửi tin nhắn mẫu, thử camera và micro, soạn phụ đề và xem giao diện xác thực. Kết nối cuộc gọi, đồng bộ tin nhắn và nhận diện ký hiệu trực tiếp cần dịch vụ backend và mô hình AI.',
+    title: 'Khi nào cần đăng nhập?',
+    text: 'Đăng nhập SignHub để tải bạn bè và gửi tin nhắn thật. Bạn có thể kiểm tra thiết bị và thực hành nhận diện ký hiệu mà không cần tài khoản.',
   },
 ]
 </script>

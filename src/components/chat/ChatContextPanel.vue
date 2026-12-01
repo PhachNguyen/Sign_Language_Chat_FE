@@ -18,7 +18,11 @@ const emit = defineEmits(['close', 'open-device', 'navigate'])
       <h3>{{ selected.name }}</h3>
       <p>
         {{
-          selected.group ? '8 thành viên' : selected.online ? 'Đang hoạt động' : 'Không hoạt động'
+          selected.group
+            ? (selected.memberCount ?? 8) + ' thành viên'
+            : selected.online
+              ? 'Đang hoạt động'
+              : 'Không hoạt động'
         }}
       </p>
     </div>

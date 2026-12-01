@@ -3,7 +3,11 @@ import Icon from '../Icon.vue'
 import { computed } from 'vue'
 import { infoNav, nav } from '../../navigation'
 
-const props = defineProps({ page: { type: String, required: true } })
+const props = defineProps({
+  page: { type: String, required: true },
+  live: Boolean,
+  backendEnabled: Boolean,
+})
 const emit = defineEmits(['navigate'])
 const currentNav = computed(() => [...nav, ...infoNav].find((item) => item.id === props.page))
 </script>
@@ -26,7 +30,17 @@ const currentNav = computed(() => [...nav, ...infoNav].find((item) => item.id ==
       <button class="text-button mobile-about" type="button" @click="emit('navigate', 'about')">
         Trang chủ
       </button>
-      <span class="demo-label"><i></i> Bản trải nghiệm</span>
+      <button
+        v-if="backendEnabled && !live"
+        class="text-button"
+        type="button"
+        @click="emit('navigate', 'auth')"
+      >
+        Đăng nhập SignHub
+      </button>
+      <span v-else class="demo-label"
+        ><i></i> {{ live ? 'Tài khoản SignHub' : 'Bản trải nghiệm' }}</span
+      >
     </div>
   </header>
 </template>

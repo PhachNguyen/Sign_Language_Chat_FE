@@ -1,8 +1,9 @@
 <script setup>
 import Icon from '../components/Icon.vue'
+import { initials } from '../services/signhub'
 
-defineProps({ theme: { type: String, required: true } })
-const emit = defineEmits(['navigate', 'set-theme'])
+defineProps({ theme: { type: String, required: true }, user: Object })
+const emit = defineEmits(['navigate', 'set-theme', 'logout'])
 </script>
 
 <template>
@@ -10,7 +11,7 @@ const emit = defineEmits(['navigate', 'set-theme'])
     <header class="page-heading">
       <div>
         <h1>Cài đặt</h1>
-        <p>Quản lý giao diện và xem thông tin tài khoản mẫu.</p>
+        <p>Quản lý giao diện và tài khoản.</p>
       </div>
     </header>
     <div class="settings-grid">
@@ -47,14 +48,18 @@ const emit = defineEmits(['navigate', 'set-theme'])
           <span class="section-icon"><Icon name="user" /></span>
           <div>
             <h2>Tài khoản</h2>
-            <p>Hồ sơ minh họa trong bản trải nghiệm.</p>
+            <p>{{ user ? user.email : 'Bạn đang dùng bản trải nghiệm.' }}</p>
           </div>
         </div>
-        <div class="settings-profile">
-          <span class="avatar self">BN</span><strong>Bảo Ngọc</strong>
+        <div v-if="user" class="settings-profile">
+          <span class="avatar self">{{ initials(user.fullName || user.username || '') }}</span
+          ><strong>{{ user.fullName || user.username }}</strong>
         </div>
-        <button type="button" class="outline-button" @click="emit('navigate', 'auth')">
-          Xem đăng nhập <Icon name="arrow" />
+        <button v-if="user" type="button" class="outline-button" @click="emit('logout')">
+          Đăng xuất
+        </button>
+        <button v-else type="button" class="outline-button" @click="emit('navigate', 'auth')">
+          Đăng nhập <Icon name="arrow" />
         </button>
       </section>
       <section class="content-card">

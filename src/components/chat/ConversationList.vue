@@ -1,9 +1,8 @@
 <script setup>
 import Icon from '../Icon.vue'
-import { chats } from '../../conversations'
 
 const props = defineProps({ chat: { type: Object, required: true } })
-const { query, filter, filtered, selectedId, unreadCount, unread, lastMessage } = props.chat
+const { list, query, filter, filtered, selectedId, unreadCount, unread, lastMessage } = props.chat
 const emit = defineEmits(['new-chat', 'open-chat', 'navigate'])
 </script>
 
@@ -12,7 +11,7 @@ const emit = defineEmits(['new-chat', 'open-chat', 'navigate'])
     <header class="sidebar-head">
       <div>
         <h1>Hội thoại</h1>
-        <p>{{ chats.length }} cuộc trò chuyện</p>
+        <p>{{ list.length }} cuộc trò chuyện</p>
       </div>
       <button
         class="primary-button square-button"

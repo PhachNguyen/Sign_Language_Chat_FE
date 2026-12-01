@@ -23,6 +23,13 @@ function add() {
   emit('add', draft.value.trim())
   clear()
 }
+
+function append(text) {
+  sample.value = ''
+  draft.value = [draft.value.trim(), text.trim()].filter(Boolean).join(' ').slice(0, 240)
+}
+
+defineExpose({ append })
 </script>
 
 <template>

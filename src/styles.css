@@ -1730,3 +1730,21 @@ textarea::placeholder {
       color 140ms ease-out;
   }
 }
+.integration-status {
+  margin: 0;
+  padding: 8px 24px;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.directory-card + .directory-card {
+  margin-top: 16px;
+}
+
+.camera-stage video.remote-video {
+  transform: none;
+}
+
+.incoming-call {
+  flex-wrap: wrap;
+}

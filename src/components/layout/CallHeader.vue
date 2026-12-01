@@ -1,7 +1,7 @@
 <script setup>
 import Icon from '../Icon.vue'
 
-defineProps({ roomReturn: { type: String, required: true } })
+defineProps({ roomReturn: { type: String, required: true }, live: Boolean })
 const emit = defineEmits(['leave'])
 </script>
 
@@ -17,6 +17,6 @@ const emit = defineEmits(['leave'])
             : 'Về hội thoại'
       }}
     </button>
-    <span class="demo-label"><i></i> Phòng gọi mẫu</span>
+    <span class="demo-label"><i></i> {{ live ? 'Phòng gọi SignHub' : 'Phòng gọi mẫu' }}</span>
   </header>
 </template>
